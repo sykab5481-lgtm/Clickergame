@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clicker Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f0f0;
+            margin: 0;
+            flex-direction: column;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            font-style: italic;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin: 0 0 20px 0;
+            color: #333;
+        }
+
+        #click-btn {
+            padding: 20px 40px;
+            font-size: 1.5em;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: transform 0.1s;
+            outline: none;
+            width: 200px;
+            height: 200px;
+        }
+
+        #click-btn:active {
+            transform: scale(0.95);
+        }
+
+        .upgrades {
+            margin-top: 30px;
+            font-style: italic;
+        }
+
+        #upgrade-btn {
+            padding: 10px 20px;
+            font-size: 1em;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #upgrade-btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        .red-text {
+            color: red;
+            font-size: x-large;
+        }
+    </style>
+</head>
+
+<body>
+    <span class="red-text"><strong><em>Click and ear</em></strong></span>
+
+
+    <div class="container">
+        <div>Score: <span id="score">0</span></div>
+        <br>
+        <button id="click-btn"><strong>CLICK</strong></button>
+
+        <div class="upgrades">
+            <button id="upgrade-btn" onclick="buyUpgrade()">
+                Upgrade Power (Cost: <span id="cost">35</span>)
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let score = 0;
+        let clickPower = 1;
+        let upgradeCost = 25;
+
+        const scoreEl = document.getElementById('score');
+        const costEl = document.getElementById('cost');
+        const clickBtn = document.getElementById('click-btn');
+        const upgradeBtn = document.getElementById('upgrade-btn');
+
+        function updateUI() {
+            scoreEl.textContent = score;
+            costEl.textContent = upgradeCost;
+            upgradeBtn.disabled = score < upgradeCost;
+        }
+
+        clickBtn.addEventListener('click', () => {
+            score += clickPower;
+            updateUI();
+        });
+
+        function buyUpgrade() {
+            if (score >= upgradeCost) {
+                score -= upgradeCost;
+                clickPower++;
+                upgradeCost = Math.floor(upgradeCost * 6.36);
+                updateUI();
+            }
+        }
+
+        updateUI();
+    </script>
+</body>
+
+</html>
